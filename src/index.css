@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   DESIGN SYSTEM — Abhi Portfolio
+   Primary Accent : #8BD7D2  (Teal)
+   Secondary      : #D78B90  (Rose)
+   Tertiary       : #D7C08B  (Gold)
+   Quaternary     : #A88BD7  (Purple)
+   Background     : #0A0A0F  (Deep Space)
+   ======================================== */
+
+/* ── CSS Custom Properties ── */
+:root {
+  --accent:        #8BD7D2;
+  --accent-rose:   #D78B90;
+  --accent-gold:   #D7C08B;
+  --accent-purple: #A88BD7;
+  --bg-deep:       #0A0A0F;
+  --bg-card:       #111118;
+  --bg-surface:    #16161F;
+  --bg-elevated:   #1E1E2A;
+  --border-dim:    rgba(139,215,210,0.10);
+  --border-mid:    rgba(139,215,210,0.25);
+  --border-bright: rgba(139,215,210,0.45);
+  --text-hi:       #F0F0F5;
+  --text-mid:      #9090A8;
+  --text-lo:       #55556A;
+  --glow:          rgba(139,215,210,0.22);
+  --glow-strong:   rgba(139,215,210,0.45);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-hi);
+  font-family: 'Outfit', 'Space Grotesk', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Kill the browser focus rectangle on SVG elements ── */
+svg *:focus {
+  outline: none !important;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb {
+  background: rgba(139,215,210,0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Text selection ── */
+::selection {
+  background: rgba(139,215,210,0.28);
+  color: #fff;
+}
+
+/* ════════════════════════════════════════════
+   NAVBAR
+════════════════════════════════════════════ */
+.nav-glass {
+  background: rgba(10,10,15,0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border-dim);
+}
+
+/* ════════════════════════════════════════════
+   WHEEL — the SVG drop-shadow, no outline
+════════════════════════════════════════════ */
+.wheel-svg {
+  /* subtle overall glow */
+  filter: drop-shadow(0 0 32px rgba(139,215,210,0.06));
+}
+
+/* ════════════════════════════════════════════
+   CONTACT CARDS
+════════════════════════════════════════════ */
+.contact-card {
+  background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));
+  border: 1px solid var(--border-dim);
+  border-radius: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.contact-card:hover {
+  border-color: var(--border-mid);
+  box-shadow: 0 8px 32px rgba(139,215,210,0.08);
+  transform: translateY(-2px);
+}
+
+/* ════════════════════════════════════════════
+   TAG PILL
+════════════════════════════════════════════ */
+.tag-pill {
+  background: rgba(139,215,210,0.07);
+  border: 1px solid rgba(139,215,210,0.18);
+  color: var(--accent);
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ════════════════════════════════════════════
+   VIDEO CARD (kept for later re-enable)
+════════════════════════════════════════════ */
+.video-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.video-card:hover {
+  border-color: var(--border-mid);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(139,215,210,0.1), 0 4px 20px rgba(0,0,0,0.5);
+}
+.video-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+}
+
+/* ════════════════════════════════════════════
+   GRID SWAP ANIMATION
+════════════════════════════════════════════ */
+.grid-swap {
+  animation: gridSwap 0.4s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+@keyframes gridSwap {
+  from { opacity: 0; transform: scale(0.97) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);     }
+}
+
+/* ════════════════════════════════════════════
+   SECTION FADE IN
+════════════════════════════════════════════ */
+.section-enter {
+  animation: fadeUp 0.65s cubic-bezier(0.4,0,0.2,1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ════════════════════════════════════════════
+   GLOW LINE
+════════════════════════════════════════════ */
+.glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.35;
+}
+
+/* ════════════════════════════════════════════
+   TICKER (kept for later re-enable)
+════════════════════════════════════════════ */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.ticker-inner {
+  animation: ticker 22s linear infinite;
+  display: flex;
+  white-space: nowrap;
+}
+
+/* ════════════════════════════════════════════
+   MISC UTILITIES
+════════════════════════════════════════════ */
+.section-divider {
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  border-radius: 2px;
+}
+
+.stat-number {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), #a8e6e2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.style-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Space Grotesk', sans-serif;
+}
